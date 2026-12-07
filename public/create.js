@@ -1,6 +1,7 @@
 const memoryForm = document.getElementById("memoryForm");
 const MAX_PHOTOS = 6;
 const MAX_PHOTO_SIZE = 1_500_000;
+const MAX_TOTAL_PHOTO_SIZE = 3_000_000;
 
 const setError = (id, message) => {
   document.getElementById(id).textContent = message;
@@ -38,6 +39,10 @@ memoryForm.addEventListener("submit", async (event) => {
   }
   if (photoFiles.some((file) => !file.type.startsWith("image/") || file.size > MAX_PHOTO_SIZE)) {
     setError("formError", "Each photo must be an image smaller than 1.5 MB.");
+    isValid = false;
+  }
+  if (photoFiles.reduce((total, file) => total + file.size, 0) > MAX_TOTAL_PHOTO_SIZE) {
+    setError("formError", "Your photos must total 3 MB or less so the capsule fits browser storage.");
     isValid = false;
   }
   if (!isValid) return;
