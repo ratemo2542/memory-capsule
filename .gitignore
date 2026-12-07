@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Local package-manager caches
+.npm/
+.npm-cache/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# OS and editor files
+.DS_Store
+.idea/
+.vscode/
+
+# Build and coverage output
+dist/
+coverage/
+
+# Runtime data
+*.log
